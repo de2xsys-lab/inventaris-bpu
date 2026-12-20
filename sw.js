@@ -1,6 +1,6 @@
 /* Service worker — HANYA aset statis. Permintaan ke script.google.com / drive / googleusercontent tidak pernah disentuh. */
-const VERSI = 'ik-1.5.1';
-const INTI = ['./', './index.html', './manifest.json', './css/style.css?v=1.5.1', './js/config.js'];
+const VERSI = 'ik-1.5.2';
+const INTI = ['./', './index.html', './manifest.json', './css/style.css?v=1.5.2', './js/config.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSI).then(c => c.addAll(INTI).catch(() => { }))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSI).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
