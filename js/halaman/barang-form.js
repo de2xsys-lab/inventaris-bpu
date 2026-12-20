@@ -11,25 +11,25 @@ Router.daftar('barang-form', {
       ctx.el.innerHTML = '<div class="rem"><a href="#/barang">Data Barang</a>' + I('chev-r', 'sm') + '<span>' + (ubah ? 'Ubah Barang' : 'Tambah Barang Baru') + '</span></div>' +
         '<div class="ph"><h1>' + (ubah ? 'Ubah Barang' : 'Tambah Barang Baru') + '</h1></div>' +
         '<form class="card" id="fb" novalidate><div class="card-b"><div class="fe" hidden></div><div class="fg">' +
-        Ui.fld('kode', 'Kode Aset', '<div class="ig"><input class="inp" id="f_kode" readonly value="' + esc(ubah ? b.kode : 'Dibuat otomatis') + '" style="padding-right:38px"><span class="suf">' + I('lock', 'sm') + '</span></div>', { bantu: '' }) +
-        Ui.fld('kode_unit', 'Kode Unit', '<input class="inp" id="f_kode_unit" inputmode="numeric" maxlength="3" placeholder="3 digit mis. 000" value="' + esc(b.kode_unit || '') + '">', { bantu: '' }) +
+        Ui.fld('kode', 'Kode Aset', '<div class="ig"><input class="inp" id="f_kode" readonly value="' + esc(ubah ? b.kode : 'Dibuat otomatis') + '" style="padding-right:38px"><span class="suf">' + I('lock', 'sm') + '</span></div>') +
+        Ui.fld('kode_unit', 'Kode Unit', '<input class="inp" id="f_kode_unit" inputmode="numeric" maxlength="3" placeholder="3 digit mis. 000" value="' + esc(b.kode_unit || '') + '">') +
         Ui.fld('kode_barang', 'Kode Barang', '<input class="inp" id="f_kode_barang" maxlength="20" placeholder="ketik 10 digit, mis. 3030101001" value="' + esc(b.kode_barang || '') + '">', { bantu: 'Ketik 10 digit; titik terpasang otomatis (3.03.01.01.001).' }) +
-        Ui.fld('nama', 'Nama Barang', '<div class="sarankw-baris"><div class="sarankw"><input class="inp" id="f_nama" autocomplete="off" maxlength="150" placeholder="Ketik 3 huruf, mis. kur" value="' + esc(b.nama) + '"><div class="saran" id="f_saran" hidden></div></div><button type="button" class="saran-btn" id="f_saranBtn" title="Tampilkan semua nama barang" aria-label="Tampilkan semua nama barang">▾</button><span class="saran-hint">  Pilih nama barang</span></div>', { wajib: 1, bantu: '' }) +
+        Ui.fld('nama', 'Nama Barang', '<div class="sarankw"><input class="inp" id="f_nama" autocomplete="off" maxlength="150" placeholder="Ketik 3 huruf, mis. kur" value="' + esc(b.nama) + '"><div class="saran" id="f_saran" hidden></div></div><div class="sarankw-baris"><button type="button" class="saran-btn" id="f_saranBtn" title="Tampilkan semua nama barang" aria-label="Tampilkan semua nama barang">▾</button><span class="saran-hint">Pilih nama barang</span></div>', { wajib: 1 }) +
         Ui.fld('kategori', 'Kategori', sel('kategori', m.kategori, b.kategori, 'Pilih kategori barang'), { wajib: 1 }) +
         Ui.fld('merek', 'Merek / Tipe', '<input class="inp" id="f_merek" maxlength="80" placeholder="Contoh: Apple / A2918" value="' + esc(b.merek) + '">') +
         Ui.fld('nomor_seri', 'Nomor Seri', '<input class="inp" id="f_nomor_seri" maxlength="80" placeholder="Contoh: SN-C02XY123JG5H" value="' + esc(b.nomor_seri) + '">') +
         Ui.fld('tahun', 'Tahun Perolehan', '<input class="inp" id="f_tahun" inputmode="numeric" maxlength="4" placeholder="' + new Date().getFullYear() + '" value="' + esc(b.tahun) + '">', { wajib: !ubah }) +
-        Ui.fld('nilai', 'Nilai Perolehan per Unit (Rp)', '<div class="ig"><span class="pre">Rp</span><input class="inp dgn" id="f_nilai" inputmode="numeric" placeholder="0" value="' + esc(b.nilai ? Number(b.nilai).toLocaleString('id-ID') : '') + '"></div>', { wajib: !ubah }) +
         Ui.fld('jumlah', 'Jumlah Unit', '<input class="inp" id="f_jumlah" inputmode="numeric" maxlength="6" placeholder="1" value="' + esc(b.jumlah || 1) + '">', { bantu: ubah && b.jumlah > 1 ? 'Hanya boleh bertambah (NUP yang sudah dicetak tidak dipakai ulang).' : 'Isi lebih dari 1 untuk barang massal (mis. 300 kursi):' }) +
         Ui.fld('nup_awal', 'NUP Mulai dari (Nomor Urut Pendaftaran)', '<input class="inp" id="f_nup_awal" inputmode="numeric" maxlength="6" placeholder="1" value="' + esc(b.nup_awal || 1) + '"><div class="bt" id="nupInfo"></div>', { bantu: ubah ? 'Mengubah NUP membuat label yang sudah tercetak tidak sesuai lagi.' : '' }) +
         '<div class="fg-sub" id="grpKel" style="display:contents">' +
         Ui.fld('jumlah_rusak', 'Jumlah Unit Rusak', '<input class="inp" id="f_jumlah_rusak" inputmode="numeric" maxlength="6" placeholder="0" value="' + esc(b.jumlah_rusak || 0) + '">') +
         Ui.fld('jumlah_hilang', 'Jumlah Unit Hilang', '<input class="inp" id="f_jumlah_hilang" inputmode="numeric" maxlength="6" placeholder="0" value="' + esc(b.jumlah_hilang || 0) + '">') + '</div>' +
+        Ui.fld('nilai', 'Nilai Perolehan per Unit (Rp)', '<div class="ig"><span class="pre">Rp</span><input class="inp dgn" id="f_nilai" inputmode="numeric" placeholder="0" value="' + esc(b.nilai ? Number(b.nilai).toLocaleString('id-ID') : '') + '"></div>') +
         Ui.fld('kondisi', 'Kondisi', '<select class="sel" id="f_kondisi">' + Ui.opsi(m.kondisi, b.kondisi || 'Baik') + '</select>', { wajib: 1 }) +
         Ui.fld('status', 'Status', '<select class="sel" id="f_status"' + (b.status === 'Dipinjam' ? ' disabled' : '') + '>' + (b.status === 'Dipinjam' ? '<option>Dipinjam</option>' : Ui.opsi(m.statusEdit, b.status || 'Tersedia')) + '</select>', { bantu: b.status === 'Dipinjam' ? 'Status berubah otomatis saat barang dikembalikan.' : '' }) +
         Ui.fld('lokasi', 'Lokasi', sel('lokasi', m.lokasi, b.lokasi, 'Pilih lokasi penyimpanan') + (Sesi.admin() ? '<a href="#" id="tbLokasi" class="kuat" style="display:inline-block;margin-top:6px;font-size:13px">+ Tambah lokasi baru</a>' : ''), { wajib: 1, bantu: Sesi.admin() ? '' : 'Lokasi baru ditambahkan oleh admin di Pengaturan Master.' }) +
         Ui.fld('unit', 'Unit Kerja', sel('unit', m.unit, b.unit, 'Pilih unit kerja'), { wajib: !ubah }) +
-        Ui.fld('penanggung_jawab', 'Penanggung Jawab', '<input class="inp" id="f_penanggung_jawab" maxlength="100" placeholder="Nama lengkap pegawai penanggung jawab" value="' + esc(b.penanggung_jawab) + '">', { wajib: !ubah, l: 1 }) +
+        Ui.fld('penanggung_jawab', 'Penanggung Jawab', '<input class="inp" id="f_penanggung_jawab" maxlength="100" placeholder="Nama lengkap pegawai penanggung jawab" value="' + esc(b.penanggung_jawab) + '">', { wajib: !ubah }) +
         Ui.fld('keterangan', 'Keterangan', '<textarea class="tx" id="f_keterangan" maxlength="500" placeholder="Catatan tambahan (opsional)">' + esc(b.keterangan) + '</textarea>', { l: 1 }) +
         '<div class="fld l" data-f="foto"><label class="lb">Foto Barang</label><div class="dz" id="dz" tabindex="0" role="button" aria-label="Unggah foto"></div><input type="file" id="f_foto" accept="image/png,image/jpeg,image/webp" hidden><div class="er"></div></div>' +
         '</div></div><div class="fa"><a class="btn btn-g" href="' + (ubah ? '#/barang/' + id : '#/barang') + '">Batal</a><button type="submit" class="btn btn-p" id="simpan">' + I('save') + 'Simpan</button></div></form>';
@@ -66,7 +66,7 @@ Router.daftar('barang-form', {
       f.addEventListener('submit', e => {
         e.preventDefault(); const v = n => $('#f_' + n, f).value.trim(), fl = {};
         ['nama', 'kategori', 'lokasi', 'kondisi'].forEach(n => { if (!v(n)) fl[n] = 'Wajib diisi.'; });
-        if (!ubah) ['tahun', 'nilai', 'unit', 'penanggung_jawab'].forEach(n => { if (!v(n)) fl[n] = 'Wajib diisi.'; });
+        if (!ubah) ['tahun', 'unit', 'penanggung_jawab'].forEach(n => { if (!v(n)) fl[n] = 'Wajib diisi.'; });
         if (v('tahun') && !/^\d{4}$/.test(v('tahun'))) fl.tahun = 'Tahun 4 digit, mis. 2025.';
         if (v('kode_unit') && !/^\d{3}$/.test(v('kode_unit'))) fl.kode_unit = 'Harus 3 digit, mis. 010.';
         if (v('kode_barang') && v('kode_barang').replace(/\D/g, '').length !== 10) fl.kode_barang = 'Harus 10 digit, mis. 3030101001.';
@@ -80,7 +80,7 @@ Router.daftar('barang-form', {
         if (foto) p.foto = { mime: foto.mime, data: foto.data }; else if (hapusFoto) p.hapus_foto = true;
         Ui.jalankan($('#simpan', f), async () => {
           const r = await T('barang.simpan', p, { sesudah: [['barang.list', {}], ['barang.detail', { id: '$id' }]] });
-          if (r.jumlah === undefined || String(r.jumlah) !== String(p.jumlah) || String(r.nup_awal) !== String(p.nup_awal)) { Ui.toast('Data tersimpan, tetapi jumlah/NUP tidak ikut tersimpan: backend Apps Script belum diperbarui ke v1.5.2. Deploy ulang (Deploy → Kelola deployment → Edit → Versi baru).', 'bad'); location.hash = '#/barang/' + r.id; return; }
+          if (r.jumlah === undefined || String(r.jumlah) !== String(p.jumlah) || String(r.nup_awal) !== String(p.nup_awal)) { Ui.toast('Data tersimpan, tetapi jumlah/NUP tidak ikut tersimpan: backend Apps Script belum diperbarui ke v1.5.3. Deploy ulang (Deploy → Kelola deployment → Edit → Versi baru).', 'bad'); location.hash = '#/barang/' + r.id; return; }
           Ui.toast(r.baru ? 'Barang ' + r.kode + ' berhasil ditambahkan.' : 'Perubahan tersimpan.');
           location.hash = '#/barang/' + r.id;
         }, f);

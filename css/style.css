@@ -334,3 +334,9 @@ tr.dipilih td { background: var(--subtle); }
 .saran div { padding: 8px 12px; cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; gap: 10px; }
 .saran div:hover { background: var(--pri-soft); }
 .saran .mono { color: var(--mut, #6b7280); white-space: nowrap; }
+
+.sarankw-baris { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.saran-btn { flex: none; width: 36px; height: 36px; border: 1px solid var(--ln, #e2e7f0); border-radius: 10px; background: var(--card, #fff); color: var(--mut, #6b7280); cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+.saran-btn:hover { background: var(--pri-soft); color: var(--pri); }
+.saran-hint { font-size: 12px; color: var(--mut, #6b7280); white-space: nowrap; }
+.saran { max-height: 300px; }

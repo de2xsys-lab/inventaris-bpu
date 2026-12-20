@@ -52,7 +52,7 @@ Router.daftar('laporan', {
       [['fd', 'dari'], ['fs', 'sampai'], ['fk', 'kategori'], ['fl', 'lokasi'], ['fo', 'kondisi'], ['fst', 'status'], ['fse', 'sesi']].forEach(c => { const e = $('#' + c[0], ctx.el); if (e) e.addEventListener('change', () => { HST.laporan[c[1]] = e.value; ulang(); }); });
       const rs = $('#reset', ctx.el); if (rs) rs.onclick = () => { Object.assign(HST.laporan, { dari: '', sampai: '', kategori: '', lokasi: '', kondisi: '', status: '' }); ulang(); };
       if (d) {
-        $('#xl', ctx.el).onclick = e => Ui.jalankan(e.currentTarget, async () => { await muatSkrip('./js/xlsx.js?v=1.5.2'); unduh(Xlsx.buat(d), 'laporan-' + st.jenis + '-' + hariIni() + '.xlsx'); Ui.toast('Berkas Excel diunduh.'); });
+        $('#xl', ctx.el).onclick = e => Ui.jalankan(e.currentTarget, async () => { await muatSkrip('./js/xlsx.js?v=1.5.3'); unduh(Xlsx.buat(d), 'laporan-' + st.jenis + '-' + hariIni() + '.xlsx'); Ui.toast('Berkas Excel diunduh.'); });
         $('#pdf', ctx.el).onclick = e => Ui.jalankan(e.currentTarget, async () => {
           try {
             const r = await API.panggil('lap.pdf', p, { batasMs: 60000 }), bin = atob(r.base64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
