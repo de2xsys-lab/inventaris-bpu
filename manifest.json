@@ -1,0 +1,40 @@
+{
+  "name": "Inventaris Kantor",
+  "short_name": "Inventaris",
+  "description": "Pencatatan, peminjaman, dan pemeriksaan aset kantor",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "id",
+  "background_color": "#f6f7fb",
+  "theme_color": "#1442ca",
+  "icons": [
+    {
+      "src": "./img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan QR",
+      "url": "./index.html#/scan"
+    },
+    {
+      "name": "Data Barang",
+      "url": "./index.html#/barang"
+    }
+  ]
+}
