@@ -326,3 +326,11 @@ tr.dipilih td { background: var(--subtle); }
   #cetak.a4 .lblA4 { outline: none !important; }
   #cetak.a4 .lblA4-t b { font-size: 7.5pt; margin-top: 0; display: -webkit-box; }
 }
+
+/* Saran nama barang dari katalog kode barang */
+.sarankw { position: relative; }
+.saran { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; margin-top: 4px; background: var(--card, #fff); border: 1px solid var(--ln, #e2e7f0); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 260px; overflow: auto; }
+.saran[hidden] { display: none; }
+.saran div { padding: 8px 12px; cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; gap: 10px; }
+.saran div:hover { background: var(--pri-soft); }
+.saran .mono { color: var(--mut, #6b7280); white-space: nowrap; }
