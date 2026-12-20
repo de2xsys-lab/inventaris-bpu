@@ -101,7 +101,7 @@ const Ui = {
 };
 /** Gambar QR sebagai SVG (lazy-load qrcode-generator) */
 function qrSvg(teks, ukuranModul) {
-  return muatSkrip('./js/vendor/qrcode.js?v=1.5.0').then(() => { const q = qrcode(0, 'M'); q.addData(String(teks)); q.make(); return q.createSvgTag({ cellSize: ukuranModul || 6, margin: 0, scalable: true }); });
+  return muatSkrip('./js/vendor/qrcode.js?v=1.5.1').then(() => { const q = qrcode(0, 'M'); q.addData(String(teks)); q.make(); return q.createSvgTag({ cellSize: ukuranModul || 6, margin: 0, scalable: true }); });
 }
 // foto gagal dimuat → placeholder
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.fb !== '1' && t.classList.contains('fto')) { t.dataset.fb = '1'; t.replaceWith(Object.assign(document.createElement('span'), { innerHTML: I('image', 'xl') })); } }, true);

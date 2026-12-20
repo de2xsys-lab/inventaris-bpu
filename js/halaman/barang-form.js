@@ -14,7 +14,7 @@ Router.daftar('barang-form', {
         Ui.fld('kode', 'Kode Aset', '<div class="ig"><input class="inp" id="f_kode" readonly value="' + esc(ubah ? b.kode : 'Dibuat otomatis') + '" style="padding-right:38px"><span class="suf">' + I('lock', 'sm') + '</span></div>', { bantu: 'Dibuat otomatis oleh sistem' }) +
         Ui.fld('kode_unit', 'Kode Unit', '<input class="inp" id="f_kode_unit" inputmode="numeric" maxlength="3" placeholder="mis. 010" value="' + esc(b.kode_unit || '') + '">', { bantu: '3 digit, dicetak di label (24.010.2026).' }) +
         Ui.fld('kode_barang', 'Kode Barang', '<input class="inp" id="f_kode_barang" maxlength="20" placeholder="ketik 10 digit, mis. 3030101001" value="' + esc(b.kode_barang || '') + '">', { bantu: 'Ketik 10 digit; titik terpasang otomatis (3.03.01.01.001).' }) +
-        Ui.fld('nama', 'Nama Barang', '<div class="sarankw"><input class="inp" id="f_nama" autocomplete="off" maxlength="150" placeholder="Ketik 3 huruf, mis. kur" value="' + esc(b.nama) + '"><div class="saran" id="f_saran" hidden></div></div>', { wajib: 1, bantu: 'Ketik 3 huruf untuk pilihan dari katalog; kode barang terisi otomatis.' }) +
+        Ui.fld('nama', 'Nama Barang', '<div class="sarankw"><input class="inp" id="f_nama" autocomplete="off" maxlength="150" placeholder="Ketik 3 huruf, mis. kur" value="' + esc(b.nama) + '"><button type="button" class="saran-btn" id="f_saranBtn" title="Tampilkan semua nama barang" aria-label="Tampilkan semua nama barang">▾</button><div class="saran" id="f_saran" hidden></div></div>', { wajib: 1, bantu: 'Ketik 3 huruf untuk pilihan dari katalog; kode barang terisi otomatis.' }) +
         Ui.fld('kategori', 'Kategori', sel('kategori', m.kategori, b.kategori, 'Pilih kategori barang'), { wajib: 1 }) +
         Ui.fld('merek', 'Merek / Tipe', '<input class="inp" id="f_merek" maxlength="80" placeholder="Contoh: Apple / A2918" value="' + esc(b.merek) + '">') +
         Ui.fld('nomor_seri', 'Nomor Seri', '<input class="inp" id="f_nomor_seri" maxlength="80" placeholder="Contoh: SN-C02XY123JG5H" value="' + esc(b.nomor_seri) + '">') +
@@ -80,7 +80,7 @@ Router.daftar('barang-form', {
         if (foto) p.foto = { mime: foto.mime, data: foto.data }; else if (hapusFoto) p.hapus_foto = true;
         Ui.jalankan($('#simpan', f), async () => {
           const r = await T('barang.simpan', p, { sesudah: [['barang.list', {}], ['barang.detail', { id: '$id' }]] });
-          if (r.jumlah === undefined || String(r.jumlah) !== String(p.jumlah) || String(r.nup_awal) !== String(p.nup_awal)) { Ui.toast('Data tersimpan, tetapi jumlah/NUP tidak ikut tersimpan: backend Apps Script belum diperbarui ke v1.5.0. Deploy ulang (Deploy → Kelola deployment → Edit → Versi baru).', 'bad'); location.hash = '#/barang/' + r.id; return; }
+          if (r.jumlah === undefined || String(r.jumlah) !== String(p.jumlah) || String(r.nup_awal) !== String(p.nup_awal)) { Ui.toast('Data tersimpan, tetapi jumlah/NUP tidak ikut tersimpan: backend Apps Script belum diperbarui ke v1.5.1. Deploy ulang (Deploy → Kelola deployment → Edit → Versi baru).', 'bad'); location.hash = '#/barang/' + r.id; return; }
           Ui.toast(r.baru ? 'Barang ' + r.kode + ' berhasil ditambahkan.' : 'Perubahan tersimpan.');
           location.hash = '#/barang/' + r.id;
         }, f);
@@ -107,15 +107,22 @@ function cariKatalog(items, teks, batas) {
 
 /** Pasang saran nama barang dari katalog ke form. */
 function pasangSaranKatalog(el, items) {
-  const nama = $('#f_nama', el), kode = $('#f_kode_barang', el), box = $('#f_saran', el);
+  const nama = $('#f_nama', el), kode = $('#f_kode_barang', el), box = $('#f_saran', el), tombol = $('#f_saranBtn', el);
   if (!nama || !kode || !box) return;
-  nama.addEventListener('input', () => {
-    const hasil = cariKatalog(items, nama.value);
+  const tampil = hasil => {
     box._hasil = hasil;
     if (!hasil.length) { box.hidden = true; return; }
     box.innerHTML = hasil.map((k, i) => '<div data-i="' + i + '"><span>' + esc(k.nama) + '</span> <span class="mono">' + esc(k.kode) + '</span></div>').join('');
     box.hidden = false;
-  });
+  };
+  nama.addEventListener('input', () => tampil(cariKatalog(items, nama.value, 15)));
+  if (tombol) {
+    tombol.addEventListener('mousedown', e => e.preventDefault());   // jaga fokus tetap di kolom nama
+    tombol.addEventListener('click', () => {
+      if (!box.hidden) { box.hidden = true; return; }
+      nama.focus(); tampil(items.slice());
+    });
+  }
   box.addEventListener('mousedown', e => {
     const d = e.target.closest('[data-i]'); if (!d) return;
     e.preventDefault(); const k = (box._hasil || [])[+d.dataset.i]; if (!k) return;

@@ -29,7 +29,7 @@ const Scanner = {
     await v.play().catch(() => { });
     let hidup = true, terakhir = '', tAkhir = 0, detektor = null, kanvas = null, ctx2 = null;
     if ('BarcodeDetector' in window) { try { detektor = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detektor = null; } }
-    if (!detektor) { await muatSkrip('./js/vendor/jsQR.js?v=1.5.0'); kanvas = document.createElement('canvas'); ctx2 = kanvas.getContext('2d', { willReadFrequently: true }); }
+    if (!detektor) { await muatSkrip('./js/vendor/jsQR.js?v=1.5.1'); kanvas = document.createElement('canvas'); ctx2 = kanvas.getContext('2d', { willReadFrequently: true }); }
     const lapor = t => { const now = Date.now(); if (t === terakhir && now - tAkhir < 2500) return; terakhir = t; tAkhir = now; bip(); saatKode(t); };
     const loop = async () => {
       if (!hidup) return;
