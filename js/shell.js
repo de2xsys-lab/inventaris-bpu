@@ -3,7 +3,7 @@ const MENU = [
   { id: 'dashboard', label: 'Dashboard', ikon: 'dashboard' }, { id: 'barang', label: 'Data Barang', ikon: 'box' },
   { id: 'pinjam', label: 'Peminjaman', ikon: 'loan' }, { id: 'mutasi', label: 'Mutasi', ikon: 'swap' },
   { id: 'pelihara', label: 'Pemeliharaan', ikon: 'wrench' }, { id: 'periksa', label: 'Pemeriksaan', ikon: 'check-list' },
-  { id: 'laporan', label: 'Laporan', ikon: 'chart' }, { id: 'cetak', label: 'Cetak Label', ikon: 'printer' }, { id: 'master', label: 'Pengaturan Master', ikon: 'sliders' },
+  { id: 'laporan', label: 'Laporan', ikon: 'chart' }, { id: 'cetak', label: 'Cetak Label', ikon: 'printer' }, { id: 'impor', label: 'Impor & Ekspor', ikon: 'upload' }, { id: 'master', label: 'Pengaturan Master', ikon: 'sliders' },
   { id: 'pengguna', label: 'Pengguna & Akses', ikon: 'users' }, { id: 'log', label: 'Log Aktivitas', ikon: 'history' }
 ];
 const Shell = {

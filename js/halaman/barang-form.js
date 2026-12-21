@@ -80,7 +80,7 @@ Router.daftar('barang-form', {
         if (foto) p.foto = { mime: foto.mime, data: foto.data }; else if (hapusFoto) p.hapus_foto = true;
         Ui.jalankan($('#simpan', f), async () => {
           const r = await T('barang.simpan', p, { sesudah: [['barang.list', {}], ['barang.detail', { id: '$id' }]] });
-          if (r.jumlah === undefined || String(r.jumlah) !== String(p.jumlah) || String(r.nup_awal) !== String(p.nup_awal)) { Ui.toast('Data tersimpan, tetapi jumlah/NUP tidak ikut tersimpan: backend Apps Script belum diperbarui ke v1.5.4. Deploy ulang (Deploy → Kelola deployment → Edit → Versi baru).', 'bad'); location.hash = '#/barang/' + r.id; return; }
+          if (r.jumlah === undefined || String(r.jumlah) !== String(p.jumlah) || String(r.nup_awal) !== String(p.nup_awal)) { Ui.toast('Data tersimpan, tetapi jumlah/NUP tidak ikut tersimpan: backend Apps Script belum diperbarui ke v1.6.0. Deploy ulang (Deploy → Kelola deployment → Edit → Versi baru).', 'bad'); location.hash = '#/barang/' + r.id; return; }
           Ui.toast(r.baru ? 'Barang ' + r.kode + ' berhasil ditambahkan.' : 'Perubahan tersimpan.');
           location.hash = '#/barang/' + r.id;
         }, f);

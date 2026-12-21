@@ -14,7 +14,7 @@ const CETAK = {
   /** SVG QR untuk teks; hasil di-cache agar pratinjau dan cetak tidak menghitung ulang. */
   qr(teks) {
     if (this.qrCache.has(teks)) return Promise.resolve(this.qrCache.get(teks));
-    return muatSkrip('./js/vendor/qrcode.js?v=1.5.4').then(() => {
+    return muatSkrip('./js/vendor/qrcode.js?v=1.6.0').then(() => {
       const q = qrcode(0, 'M'); q.addData(teks); q.make();
       const svg = q.createSvgTag({ cellSize: 6, margin: 12, scalable: true }).replace('<svg ', '<svg style="width:100%;height:100%;display:block" ');
       this.qrCache.set(teks, svg); return svg;
